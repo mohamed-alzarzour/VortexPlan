@@ -1,26 +1,287 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================================
+   VORTEXPLAN — 3 CURATED VISUAL IDENTITIES × DARK / LIGHT MODES
+   01 / noir   — Noir Horology   (Obsidian, Velvet Slate, Solar Amber, Sage Mist, Warm Ivory)
+   02 / nordic — Nordic Abyss    (Abyss Ink, Deep Petrol, Arctic Teal, Soft Coral, Glacier Mist)
+   03 / swiss  — Swiss Kinetic   (Matte Graphite, Alabaster Paper, Signal Vermilion, Cobalt Pulse, Warm Stone)
+   ============================================================================ */
+
+/* --- 03 / SWISS KINETIC (Default) --- */
+:root,
+[data-palette="swiss"][data-theme="dark"] {
+  --bg-base: #0E0E10;
+  --bg-radial-inner: #17171B;
+  --bg-radial-outer: #09090B;
+  --surface: rgba(20, 20, 24, 0.78);
+  --surface-strong: rgba(20, 20, 24, 0.96);
+  --surface-subtle: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #F6F5F2;
+  --text-secondary: #A1A1AA;
+  --text-muted: #6C6C75;
+  --accent: #FF4D2D;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(255, 77, 45, 0.14);
+  --accent-secondary: #2F6BFF;
+  --accent-secondary-soft: rgba(47, 107, 255, 0.15);
+  --vortex-track: rgba(246, 245, 242, 0.18);
+  --vortex-track-glow: rgba(255, 77, 45, 0.12);
+  --vortex-cyclone: rgba(214, 206, 194, 0.12);
+  --vortex-grid: rgba(255, 255, 255, 0.07);
+  --vortex-core: #FF4D2D;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+[data-palette="swiss"][data-theme="light"] {
+  --bg-base: #F6F5F2;
+  --bg-radial-inner: #FFFFFF;
+  --bg-radial-outer: #ECE9E2;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.98);
+  --surface-subtle: rgba(14, 14, 16, 0.035);
+  --surface-hover: rgba(14, 14, 16, 0.07);
+  --border: rgba(14, 14, 16, 0.09);
+  --border-strong: rgba(14, 14, 16, 0.18);
+  --text-primary: #0E0E10;
+  --text-secondary: #52525B;
+  --text-muted: #84848F;
+  --accent: #E63E20;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(230, 62, 32, 0.11);
+  --accent-secondary: #2457D6;
+  --accent-secondary-soft: rgba(36, 87, 214, 0.11);
+  --vortex-track: rgba(14, 14, 16, 0.16);
+  --vortex-track-glow: rgba(230, 62, 32, 0.09);
+  --vortex-cyclone: rgba(14, 14, 16, 0.08);
+  --vortex-grid: rgba(14, 14, 16, 0.06);
+  --vortex-core: #E63E20;
+  --shadow-card: 0 20px 48px rgba(14, 14, 16, 0.07);
+}
+
+/* --- 01 / NOIR HOROLOGY --- */
+[data-palette="noir"][data-theme="dark"] {
+  --bg-base: #0B0B0D;
+  --bg-radial-inner: #17161B;
+  --bg-radial-outer: #070709;
+  --surface: rgba(22, 22, 27, 0.8);
+  --surface-strong: rgba(22, 22, 27, 0.96);
+  --surface-subtle: rgba(245, 242, 235, 0.04);
+  --surface-hover: rgba(245, 242, 235, 0.08);
+  --border: rgba(245, 242, 235, 0.09);
+  --border-strong: rgba(229, 154, 61, 0.3);
+  --text-primary: #F5F2EB;
+  --text-secondary: #A6A096;
+  --text-muted: #706B63;
+  --accent: #E59A3D;
+  --accent-fg: #0B0B0D;
+  --accent-soft: rgba(229, 154, 61, 0.15);
+  --accent-secondary: #5E9E8B;
+  --accent-secondary-soft: rgba(94, 158, 139, 0.16);
+  --vortex-track: rgba(245, 242, 235, 0.16);
+  --vortex-track-glow: rgba(229, 154, 61, 0.14);
+  --vortex-cyclone: rgba(229, 154, 61, 0.11);
+  --vortex-grid: rgba(245, 242, 235, 0.06);
+  --vortex-core: #E59A3D;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+[data-palette="noir"][data-theme="light"] {
+  --bg-base: #F5F2EB;
+  --bg-radial-inner: #FDFBF7;
+  --bg-radial-outer: #EAE4D8;
+  --surface: rgba(253, 251, 247, 0.86);
+  --surface-strong: rgba(253, 251, 247, 0.98);
+  --surface-subtle: rgba(11, 11, 13, 0.035);
+  --surface-hover: rgba(11, 11, 13, 0.07);
+  --border: rgba(11, 11, 13, 0.09);
+  --border-strong: rgba(199, 125, 32, 0.32);
+  --text-primary: #141311;
+  --text-secondary: #5A554E;
+  --text-muted: #8C857A;
+  --accent: #C77D20;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(199, 125, 32, 0.13);
+  --accent-secondary: #3F7D6B;
+  --accent-secondary-soft: rgba(63, 125, 107, 0.13);
+  --vortex-track: rgba(20, 19, 17, 0.15);
+  --vortex-track-glow: rgba(199, 125, 32, 0.11);
+  --vortex-cyclone: rgba(140, 133, 122, 0.14);
+  --vortex-grid: rgba(20, 19, 17, 0.06);
+  --vortex-core: #C77D20;
+  --shadow-card: 0 18px 46px rgba(20, 19, 17, 0.08);
+}
+
+/* --- 02 / NORDIC ABYSS --- */
+[data-palette="nordic"][data-theme="dark"] {
+  --bg-base: #071117;
+  --bg-radial-inner: #0F222E;
+  --bg-radial-outer: #040A0E;
+  --surface: rgba(14, 29, 39, 0.78);
+  --surface-strong: rgba(14, 29, 39, 0.96);
+  --surface-subtle: rgba(242, 247, 248, 0.045);
+  --surface-hover: rgba(242, 247, 248, 0.09);
+  --border: rgba(148, 185, 200, 0.13);
+  --border-strong: rgba(45, 212, 191, 0.3);
+  --text-primary: #F2F7F8;
+  --text-secondary: #92AAB6;
+  --text-muted: #5C7785;
+  --accent: #2DD4BF;
+  --accent-fg: #041217;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-secondary: #F47264;
+  --accent-secondary-soft: rgba(244, 114, 100, 0.15);
+  --vortex-track: rgba(148, 185, 200, 0.22);
+  --vortex-track-glow: rgba(45, 212, 191, 0.16);
+  --vortex-cyclone: rgba(45, 212, 191, 0.12);
+  --vortex-grid: rgba(148, 185, 200, 0.08);
+  --vortex-core: #2DD4BF;
+  --shadow-card: 0 24px 60px rgba(0, 6, 12, 0.56);
+}
+
+[data-palette="nordic"][data-theme="light"] {
+  --bg-base: #F2F7F8;
+  --bg-radial-inner: #FFFFFF;
+  --bg-radial-outer: #E3EEF1;
+  --surface: rgba(255, 255, 255, 0.85);
+  --surface-strong: rgba(255, 255, 255, 0.98);
+  --surface-subtle: rgba(7, 17, 23, 0.038);
+  --surface-hover: rgba(7, 17, 23, 0.075);
+  --border: rgba(7, 17, 23, 0.09);
+  --border-strong: rgba(13, 148, 136, 0.28);
+  --text-primary: #0B1B24;
+  --text-secondary: #486370;
+  --text-muted: #7C96A3;
+  --accent: #0D9488;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(13, 148, 136, 0.12);
+  --accent-secondary: #E05A4B;
+  --accent-secondary-soft: rgba(224, 90, 75, 0.12);
+  --vortex-track: rgba(11, 27, 36, 0.16);
+  --vortex-track-glow: rgba(13, 148, 136, 0.1);
+  --vortex-cyclone: rgba(13, 148, 136, 0.11);
+  --vortex-grid: rgba(11, 27, 36, 0.06);
+  --vortex-core: #0D9488;
+  --shadow-card: 0 18px 46px rgba(7, 17, 23, 0.07);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-outfit), var(--font-arabic), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-outfit), system-ui, sans-serif;
+}
+
+html[dir="ltr"] body {
+  font-family: var(--font-outfit), var(--font-arabic), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-base);
+  background-image: radial-gradient(
+    circle at 50% 44%,
+    var(--bg-radial-inner) 0%,
+    var(--bg-radial-outer) 78%
+  );
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.vp-glass {
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.vp-glass-strong {
+  background: var(--surface-strong);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.vp-btn-primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.vp-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@keyframes vp-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.vp-pulse-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vp-pulse-ring 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes vp-cyclone-drift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gentle, serene atmospheric cyclone rotation — hypnotic, never dizzying */
+.vp-cyclone-spin-outer {
+  transform-origin: 500px 500px;
+  animation: vp-cyclone-drift 140s linear infinite;
+}
+
+.vp-cyclone-spin-slow {
+  transform-origin: 500px 500px;
+  animation: vp-cyclone-drift 92s linear infinite;
+}
+
+.vp-cyclone-spin-inner {
+  transform-origin: 500px 500px;
+  animation: vp-cyclone-drift 54s linear infinite;
 }

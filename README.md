@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VortexPlan
 
-## Getting Started
+**Spatial 2D & 3D Time Management with Interactive Voice AI** — built by [Eng. Mohamed Alzarzour](https://www.moha5o.me).
 
-First, run the development server:
+## Highlights
+- **Living 2D Cyclone & 3D Volumetric Helix Vortex:** Outer edge = `NOW`, upcoming days spiral inward toward the future (`1`–`30` day horizon).
+- **Continuous Blocks Program:** Excalidraw-inspired AM/PM 30-minute block ribbons with cross-midnight drag selection and half-day checkboxes.
+- **Interactive Voice AI (BYOK):** Speak naturally in English, Arabic, or Turkish using your own Google Gemini API key (encrypted with AES-256-GCM). Asks smart clarification questions, creates point reminders or time blocks, controls app settings/links/notes, and learns your habits.
+- **Smart Conflict Detection & Parallel Lanes:** Automatically detects overlapping plans and splits multitasking sessions side-by-side.
+- **First-Class Timeline Reminders:** Crisp point markers across 2D, 3D, Blocks, Calendar, and Timeline without blocking schedule slots.
+- **Accounts, Email Verification, Profile & Privacy-First Admin Console:** Built-in `scrypt` auth + HTTP-only session cookies, Resend email verification, Profile page (avatar, birthdate life pulse, password), Guest mode, and `/admin` account management.
+- **3 Curated Themes × Dark/Light & 3 Languages:** Noir Horology, Nordic Abyss, and Swiss Kinetic in English, Arabic (RTL), and Turkish.
 
+## Tech Stack
+- **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4
+- **3D & Shaders:** Three.js, `@react-three/fiber`, `@react-three/drei`, custom GLSL shaders
+- **Database:** Neon Serverless PostgreSQL + Drizzle ORM
+- **Email Delivery:** Resend API
+
+## Quick Start (Local Development)
 ```bash
+npm install
+cp .env.example .env.local
+# Fill in your values in .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploying on Vercel + Neon PostgreSQL
+1. Create a free project in [Neon Console](https://console.neon.tech) and copy the `DATABASE_URL` connection string.
+2. Push the Drizzle schema once:
+   ```bash
+   npm run db:push
+   ```
+3. Import your GitHub repository into [Vercel](https://vercel.com) and configure these Environment Variables:
+   - `DATABASE_URL` — Neon PostgreSQL connection string
+   - `AUTH_SECRET` — strong random 32+ char secret (used for encrypting user Gemini API keys)
+   - `ADMIN_EMAIL` & `ADMIN_PASSWORD` — initial admin credentials
+   - `RESEND_API_KEY` & `EMAIL_FROM` — e.g. `VortexPlan <noreply@vortexplan.moha5o.me>`
+   - `NEXT_PUBLIC_APP_URL` — `https://vortexplan.moha5o.me`
+   - `GEMINI_MODEL` — `gemini-3-flash-preview`
+4. Attach your custom domain (`vortexplan.moha5o.me`) in Vercel + Cloudflare DNS.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## License & Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All Rights Reserved. This repository is published for portfolio and showcase purposes only. Copying, modifying, redistributing, or using the source code, project photos, logos, or brand assets—in whole or in part, commercially or non-commercially—is not permitted without prior written permission.
