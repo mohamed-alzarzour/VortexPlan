@@ -516,21 +516,21 @@ export function VortexBlocks({
   };
 
   return (
-    <div className="w-full h-full overflow-y-auto pt-16 sm:pt-20 pb-32 md:pb-24 px-2.5 sm:px-6 lg:px-10">
+    <div className="w-full h-full overflow-y-auto pt-24 sm:pt-20 pb-28 md:pb-24 px-2.5 sm:px-6 lg:px-10">
       <div className="max-w-[1220px] mx-auto">
-        <div className="vp-glass rounded-3xl p-4 sm:p-6 lg:p-8 space-y-2">
-          {/* Header Strip: Hint + Color Legend */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-2 border-b border-[var(--border)]">
-            <span className="text-xs text-[var(--text-muted)]">
+        <div className="vp-glass rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-8 space-y-2">
+          {/* Header Strip: Hint + Compact Single-Line Scrollable Color Legend */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-1 border-b border-[var(--border)]">
+            <span className="text-[11px] sm:text-xs text-[var(--text-muted)]">
               {t.vortex.blocksHint}
             </span>
 
             {activeColorLegend.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-2.5 overflow-x-auto vp-no-scrollbar pb-0.5">
                 {activeColorLegend.map((item) => (
                   <span
                     key={item.color}
-                    className="inline-flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]"
+                    className="inline-flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)] whitespace-nowrap shrink-0"
                   >
                     <span
                       className="w-2.5 h-2.5 rounded-sm shrink-0"
@@ -545,7 +545,7 @@ export function VortexBlocks({
 
           {/* Continuous Flowing Days Stack */}
           <div className="space-y-1 overflow-x-auto pb-2">
-            <div className="min-w-[740px]">
+            <div className="min-w-[680px] sm:min-w-[740px]">
               {days.map((day, idx) => {
                 const isLastDay = idx === days.length - 1;
                 const amEndMs = day.dayStartMs + HALF_DAY_MS;

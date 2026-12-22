@@ -74,42 +74,69 @@ export function VortexView() {
 
   return (
     <div
-      className="relative w-full h-[calc(100dvh-4rem)] overflow-hidden"
+      className="relative w-full h-[calc(100dvh-3.5rem)] sm:h-[calc(100dvh-4rem)] overflow-hidden"
       onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}
     >
-      {/* Ultra-Clean Top Floating Control Bar: 2D/3D + Days Horizon Focus */}
-      <div className="absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 sm:gap-1.5 vp-glass rounded-full px-1.5 sm:px-2 py-1 sm:py-1.5 max-w-[95vw] overflow-x-auto">
-        {/* 2D / 3D / Blocks Switch */}
-        <div className="flex items-center gap-0.5">
-          {(
-            [
-              ["2d", "2D"],
-              ["3d", "3D"],
-              ["blocks", t.vortex.modeBlocks],
-            ] as const
-          ).map(([mode, label]) => {
-            const active = settings.vortexMode === mode;
-            return (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => updateSettings({ vortexMode: mode })}
-                className={`px-3 py-1 rounded-full text-xs font-mono font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                  active
-                    ? "vp-btn-primary"
-                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
+      {/* Ultra-Clean Top Floating Control Bar: Stacked cleanly on mobile (zero scrollbar!), single pill on desktop */}
+      <div className="absolute top-2.5 sm:top-4 left-1/2 -translate-x-1/2 z-20 flex flex-col sm:flex-row items-center gap-1.5 max-w-[94vw]">
+        <div className="flex items-center gap-1 sm:gap-1.5 vp-glass rounded-full px-1.5 sm:px-2 py-1 sm:py-1.5">
+          {/* 2D / 3D / Blocks Switch */}
+          <div className="flex items-center gap-0.5">
+            {(
+              [
+                ["2d", "2D"],
+                ["3d", "3D"],
+                ["blocks", t.vortex.modeBlocks],
+              ] as const
+            ).map(([mode, label]) => {
+              const active = settings.vortexMode === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => updateSettings({ vortexMode: mode })}
+                  className={`px-3 py-1 rounded-full text-xs font-mono font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    active
+                      ? "vp-btn-primary"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
+          <span className="hidden sm:inline-block w-px h-4 bg-[var(--border-strong)] mx-1 shrink-0" />
+
+          {/* Desktop Days Horizon inline inside the same pill */}
+          <div className="hidden sm:flex items-center gap-0.5">
+            {VORTEX_DAY_PRESETS.map((d) => {
+              const active = settings.vortexDays === d;
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => {
+                    updateSettings({ vortexDays: d });
+                    if (scrubHours > d * 12) setScrubHours(0);
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-xs font-mono font-medium transition-all cursor-pointer ${
+                    active
+                      ? "bg-[var(--text-primary)] text-[var(--bg-base)] font-semibold"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {d}
+                  {daySuffix}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <span className="w-px h-4 bg-[var(--border-strong)] mx-1 shrink-0" />
-
-        {/* Days Horizon Selector (Focus on 3d / 5d, expand anytime to 7d / 14d / 30d) */}
-        <div className="flex items-center gap-0.5">
+        {/* Mobile Days Horizon compact second row — all 6 options visible with zero horizontal clipping! */}
+        <div className="flex sm:hidden items-center gap-0.5 vp-glass rounded-full px-1.5 py-0.5">
           {VORTEX_DAY_PRESETS.map((d) => {
             const active = settings.vortexDays === d;
             return (
@@ -120,7 +147,7 @@ export function VortexView() {
                   updateSettings({ vortexDays: d });
                   if (scrubHours > d * 12) setScrubHours(0);
                 }}
-                className={`px-2.5 py-1 rounded-full text-xs font-mono font-medium transition-all cursor-pointer ${
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium transition-all cursor-pointer ${
                   active
                     ? "bg-[var(--text-primary)] text-[var(--bg-base)] font-semibold"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -193,9 +220,9 @@ export function VortexView() {
         />
       )}
 
-      {/* Whisper-quiet Bottom Time Peek Scrubber (lifted above mobile bottom nav) */}
+      {/* Whisper-quiet Bottom Time Peek Scrubber (lifted cleanly above mobile bottom dock) */}
       {settings.vortexMode !== "blocks" && (
-        <div className="absolute bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-20 w-[min(88vw,340px)] vp-glass rounded-full px-4 py-2 flex items-center gap-3">
+        <div className="absolute bottom-[5.25rem] md:bottom-5 left-1/2 -translate-x-1/2 z-20 w-[min(86vw,340px)] vp-glass rounded-full px-4 py-2 flex items-center gap-3">
           <input
             type="range"
             min={0}

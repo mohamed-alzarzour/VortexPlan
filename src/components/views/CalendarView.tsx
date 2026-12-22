@@ -112,8 +112,10 @@ function DayOrbitalRing({
 
   return (
     <div
-      style={{ width: size, height: size }}
-      className="relative flex items-center justify-center shrink-0"
+      style={size === 52 ? undefined : { width: size, height: size }}
+      className={`relative flex items-center justify-center shrink-0 ${
+        size === 52 ? "w-10 h-10 sm:w-[52px] sm:h-[52px]" : ""
+      }`}
     >
       <svg viewBox="0 0 64 64" className="w-full h-full">
         {/* Base subtle 24h orbit ring */}
@@ -427,7 +429,7 @@ export function CalendarView() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-7 py-7 pb-24 space-y-8">
+    <div className="max-w-6xl mx-auto px-3.5 sm:px-7 py-5 sm:py-7 pb-28 md:pb-20 space-y-6 sm:space-y-8">
       {/* Editorial Swiss Header */}
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
         <div>
@@ -534,7 +536,7 @@ export function CalendarView() {
                       key={cell.key}
                       type="button"
                       onClick={() => setSelectedDay(cell.date)}
-                      className={`group relative py-3.5 px-1 border-b border-[var(--border)] flex flex-col items-center gap-1.5 transition-colors cursor-pointer rounded-2xl ${
+                      className={`group relative py-2 sm:py-3.5 px-0.5 sm:px-1 border-b border-[var(--border)] flex flex-col items-center gap-1 sm:gap-1.5 transition-colors cursor-pointer rounded-xl sm:rounded-2xl ${
                         cell.isSelected
                           ? "bg-[var(--surface-subtle)]"
                           : "hover:bg-[var(--surface-subtle)]"

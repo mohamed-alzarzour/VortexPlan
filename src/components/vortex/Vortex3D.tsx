@@ -1646,20 +1646,31 @@ function CameraRig({
   preset: "helix" | "overhead";
   resetSignal: number;
 }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const animatingRef = useRef(false);
+  const initializedRef = useRef(false);
   const targetPos = useMemo(() => new THREE.Vector3(), []);
   const originTarget = useMemo(() => new THREE.Vector3(0, -0.05, 0), []);
 
+  const aspect = size.width / Math.max(1, size.height);
+  const portraitScale =
+    aspect < 0.88 ? Math.min(1.62, 0.9 / Math.max(0.45, aspect)) : 1;
+
   useEffect(() => {
     if (preset === "overhead") {
-      targetPos.set(0, 14.8, 0.25);
+      targetPos.set(0, 14.8 * portraitScale, 0.25);
     } else {
-      targetPos.set(0.5, 1.9, 14.2);
+      targetPos.set(0.5, 1.9 * Math.min(1.25, portraitScale), 14.2 * portraitScale);
     }
-    animatingRef.current = true;
-  }, [preset, resetSignal, targetPos]);
+    if (!initializedRef.current) {
+      camera.position.copy(targetPos);
+      initializedRef.current = true;
+      animatingRef.current = false;
+    } else {
+      animatingRef.current = true;
+    }
+  }, [preset, resetSignal, portraitScale, targetPos, camera]);
 
   useFrame((_state, delta) => {
     if (!animatingRef.current) return;
@@ -1681,7 +1692,7 @@ function CameraRig({
       dampingFactor={0.055}
       rotateSpeed={0.55}
       minDistance={6.5}
-      maxDistance={24}
+      maxDistance={32}
       maxPolarAngle={Math.PI * 0.84}
       onStart={() => {
         animatingRef.current = false;
@@ -1804,7 +1815,7 @@ export function Vortex3D({
       </Canvas>
 
       {/* Camera View Preset (Helix <-> Overhead) & Reset */}
-      <div className="absolute bottom-32 md:bottom-20 end-3 sm:end-5 z-20 flex items-center gap-1.5">
+      <div className="absolute bottom-[8.75rem] md:bottom-20 end-3 sm:end-5 z-20 flex items-center gap-1.5">
         <button
           type="button"
           onClick={() =>

@@ -114,7 +114,7 @@ export function TodoView() {
     plans.length > 0 ? Math.round((counts.completed / plans.length) * 100) : 0;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 pb-20 space-y-6">
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-6 pb-28 md:pb-20 space-y-5 sm:space-y-6">
       {/* Header + Subtle Progress */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>

@@ -43,7 +43,7 @@ export function TimelineView() {
   }, [plans]);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 pb-20 space-y-6">
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-6 pb-28 md:pb-20 space-y-5 sm:space-y-6">
       <div>
         <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
           {t.timeline.title}

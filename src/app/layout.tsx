@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Outfit, IBM_Plex_Sans_Arabic, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { LaunchSplash } from "@/components/pwa/LaunchSplash";
+import { PwaRegister } from "@/components/pwa/PwaRegister";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -87,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${outfit.variable} ${arabicFont.variable} ${monoFont.variable} h-full antialiased`}
     >
       <body className="min-h-full overflow-x-hidden">
-        <LaunchSplash />
+        <PwaRegister />
         {children}
         <Analytics />
         <SpeedInsights />

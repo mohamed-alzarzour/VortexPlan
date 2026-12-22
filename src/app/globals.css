@@ -203,54 +203,14 @@ body {
   padding-top: env(safe-area-inset-top, 0px);
 }
 .vp-pb-safe {
-  padding-bottom: max(0.45rem, env(safe-area-inset-bottom, 0px));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
 }
-
-@keyframes vp-splash-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.84) rotate(-14deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
+.vp-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-@keyframes vp-splash-fade-up {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes vp-splash-progress {
-  0% {
-    width: 0%;
-    transform: translateX(0);
-  }
-  65% {
-    width: 82%;
-  }
-  100% {
-    width: 100%;
-  }
-}
-
-.vp-splash-logo {
-  animation: vp-splash-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.vp-splash-text {
-  animation: vp-splash-fade-up 0.5s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.vp-splash-bar {
-  animation: vp-splash-progress 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.vp-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .vp-glass {

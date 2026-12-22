@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import {
   isPlanReminder,
@@ -56,6 +56,18 @@ export function Vortex2D({
 
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [isPortrait, setIsPortrait] = useState(false);
+
+  useEffect(() => {
+    const updateOrientation = () => {
+      setIsPortrait(window.innerWidth < 640 && window.innerHeight > window.innerWidth);
+    };
+    updateOrientation();
+    window.addEventListener("resize", updateOrientation);
+    return () => window.removeEventListener("resize", updateOrientation);
+  }, []);
+
+  const baseViewBox = isPortrait ? 880 : 1000;
   const [isDragging, setIsDragging] = useState(false);
   const dragOrigin = useRef<{
     x: number;
@@ -76,11 +88,12 @@ export function Vortex2D({
   const metrics = useMemo(() => get2DMetrics(totalDays), [totalDays]);
   const isDark = theme === "dark";
 
-  // 4 airy floating cardinal hour whispers
+  // Airy floating cardinal hour whispers (hide side 6h/18h labels on portrait phones to avoid edge clipping)
   const cardinalWhispers = useMemo(() => {
-    return [0, 6, 12, 18].map((hr) => {
+    const hours = isPortrait ? [0, 12] : [0, 6, 12, 18];
+    return hours.map((hr) => {
       const angle = -Math.PI / 2 + (hr / 24) * Math.PI * 2;
-      const rLabel = metrics.outerRadius + 40;
+      const rLabel = metrics.outerRadius + (isPortrait ? 30 : 40);
       const tickDate = new Date(refMs + hr * 3600_000);
       return {
         hr,
@@ -92,7 +105,7 @@ export function Vortex2D({
         }),
       };
     });
-  }, [metrics, refMs, locale]);
+  }, [metrics, refMs, locale, isPortrait]);
 
   // Gossamer tapered current channel that lets the real WebGL hurricane clouds show through
   const liquidTrack = useMemo(() => {
@@ -255,7 +268,7 @@ export function Vortex2D({
     if (!svg) return null;
     const rect = svg.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return null;
-    const viewSize = 1000 / zoom;
+    const viewSize = baseViewBox / zoom;
     const minX = 500 - viewSize / 2 - pan.x;
     const minY = 500 - viewSize / 2 - pan.y;
 
@@ -297,7 +310,7 @@ export function Vortex2D({
       const svg = svgRef.current;
       if (svg) {
         const rect = svg.getBoundingClientRect();
-        const viewSize = 1000 / zoom;
+        const viewSize = baseViewBox / zoom;
         const pxToSvg = viewSize / Math.min(rect.width, rect.height);
         setPan({
           x: Math.max(-340, Math.min(340, dragOrigin.current.panX + dx * pxToSvg)),
@@ -349,7 +362,7 @@ export function Vortex2D({
     }
   };
 
-  const viewSize = 1000 / zoom;
+  const viewSize = baseViewBox / zoom;
   const viewBox = `${(500 - viewSize / 2 - pan.x).toFixed(1)} ${(
     500 -
     viewSize / 2 -
@@ -360,7 +373,7 @@ export function Vortex2D({
     <div className="relative w-full h-full select-none overflow-hidden">
       {/* Live 60fps Photorealistic Overhead Hurricane / Whirlpool WebGL Shader */}
       <CycloneBackdrop2D
-        zoom={zoom}
+        zoom={isPortrait ? zoom * (1000 / 880) : zoom}
         pan={pan}
         theme={theme}
         palette={palette}
@@ -772,7 +785,7 @@ export function Vortex2D({
             setPan({ x: 0, y: 0 });
           }}
           title={t.actions.resetView}
-          className="absolute bottom-32 md:bottom-20 end-3 sm:end-5 z-20 inline-flex items-center gap-1.5 h-8 px-3 rounded-full vp-glass text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          className="absolute bottom-[8.75rem] md:bottom-20 end-3 sm:end-5 z-20 inline-flex items-center gap-1.5 h-8 px-3 rounded-full vp-glass text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>{t.actions.resetView}</span>
