@@ -91,19 +91,19 @@ export function HeaderNav() {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-16 border-b border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl shrink-0">
-      <div className="max-w-[1600px] h-full mx-auto px-4 sm:px-7 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl shrink-0 vp-pt-safe">
+      <div className="max-w-[1600px] h-16 mx-auto px-3 sm:px-7 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand — Enso Horizon Spiral */}
         <button
           type="button"
           onClick={() => setActiveView("vortex")}
-          className="flex items-center gap-2.5 cursor-pointer shrink-0 group text-[var(--text-primary)]"
+          className="flex items-center gap-2 cursor-pointer shrink-0 group text-[var(--text-primary)]"
         >
           <EnsoLogo
-            size={28}
+            size={27}
             className="transition-transform duration-500 group-hover:rotate-12"
           />
-          <span className="text-[17px] font-semibold tracking-tight">
+          <span className="text-[15.5px] sm:text-[17px] font-semibold tracking-tight">
             {t.appName}
           </span>
         </button>
@@ -133,14 +133,14 @@ export function HeaderNav() {
         </nav>
 
         {/* End Controls */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1 sm:gap-1.5">
           {/* Voice-First AI Orb Trigger */}
           <button
             type="button"
             onClick={toggleAiPanel}
             aria-pressed={aiPanelOpen}
             title={t.ai.micStart}
-            className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs font-semibold border transition-all cursor-pointer me-0.5 ${
+            className={`inline-flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3 rounded-full text-xs font-semibold border transition-all cursor-pointer sm:me-0.5 ${
               aiPanelOpen
                 ? "vp-btn-primary border-transparent shadow-sm"
                 : "bg-[var(--surface-subtle)] border-[var(--border)] text-[var(--text-primary)] hover:border-[var(--accent)]"
@@ -148,7 +148,7 @@ export function HeaderNav() {
           >
             <span className="relative flex items-center justify-center">
               <Mic
-                className={`w-3.5 h-3.5 ${
+                className={`w-4 h-4 sm:w-3.5 sm:h-3.5 ${
                   aiPanelOpen ? "" : "text-[var(--accent)]"
                 }`}
               />
@@ -186,7 +186,7 @@ export function HeaderNav() {
               })
             }
             aria-label="Toggle theme"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer"
+            className="hidden sm:flex w-9 h-9 rounded-full items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer"
           >
             {settings.theme === "dark" ? (
               <Sun className="w-[17px] h-[17px]" />
@@ -208,7 +208,8 @@ export function HeaderNav() {
           <button
             type="button"
             onClick={() => openCreateModal()}
-            className="ms-0.5 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full vp-btn-primary text-xs font-semibold transition-all cursor-pointer"
+            aria-label={t.actions.newPlan}
+            className="inline-flex items-center justify-center gap-1.5 h-9 w-9 sm:w-auto sm:px-3.5 rounded-full vp-btn-primary text-xs font-semibold transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4 stroke-[2.4]" />
             <span className="hidden lg:inline">{t.actions.newPlan}</span>
@@ -304,8 +305,8 @@ export function HeaderNav() {
         </div>
       </div>
 
-      {/* Mobile Bottom Tab Bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-[var(--surface-strong)] backdrop-blur-xl px-2 py-1.5 grid grid-cols-4 gap-1">
+      {/* Mobile Bottom Tab Bar with iOS/Android Safe Area */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-[var(--surface-strong)] backdrop-blur-xl px-2 pt-1.5 vp-pb-safe grid grid-cols-4 gap-1">
         {navItems.map((item) => {
           const active = activeView === item.id;
           return (

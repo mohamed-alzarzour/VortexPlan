@@ -516,7 +516,7 @@ export function VortexBlocks({
   };
 
   return (
-    <div className="w-full h-full overflow-y-auto pt-20 pb-24 px-3 sm:px-6 lg:px-10">
+    <div className="w-full h-full overflow-y-auto pt-16 sm:pt-20 pb-32 md:pb-24 px-2.5 sm:px-6 lg:px-10">
       <div className="max-w-[1220px] mx-auto">
         <div className="vp-glass rounded-3xl p-4 sm:p-6 lg:p-8 space-y-2">
           {/* Header Strip: Hint + Color Legend */}

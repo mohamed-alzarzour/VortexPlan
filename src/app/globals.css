@@ -192,8 +192,65 @@ body {
     var(--bg-radial-outer) 78%
   );
   color: var(--text-primary);
-  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Safe-area helpers for notched iOS / Android standalone PWA screens */
+.vp-pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.vp-pb-safe {
+  padding-bottom: max(0.45rem, env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes vp-splash-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) rotate(-14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes vp-splash-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vp-splash-progress {
+  0% {
+    width: 0%;
+    transform: translateX(0);
+  }
+  65% {
+    width: 82%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.vp-splash-logo {
+  animation: vp-splash-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vp-splash-text {
+  animation: vp-splash-fade-up 0.5s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vp-splash-bar {
+  animation: vp-splash-progress 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .vp-glass {

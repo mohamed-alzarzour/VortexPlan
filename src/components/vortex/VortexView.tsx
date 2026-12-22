@@ -74,11 +74,11 @@ export function VortexView() {
 
   return (
     <div
-      className="relative w-full h-[calc(100vh-4rem)] overflow-hidden"
+      className="relative w-full h-[calc(100dvh-4rem)] overflow-hidden"
       onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}
     >
       {/* Ultra-Clean Top Floating Control Bar: 2D/3D + Days Horizon Focus */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 vp-glass rounded-full px-2 py-1.5 max-w-[95vw] overflow-x-auto">
+      <div className="absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 sm:gap-1.5 vp-glass rounded-full px-1.5 sm:px-2 py-1 sm:py-1.5 max-w-[95vw] overflow-x-auto">
         {/* 2D / 3D / Blocks Switch */}
         <div className="flex items-center gap-0.5">
           {(
@@ -193,9 +193,9 @@ export function VortexView() {
         />
       )}
 
-      {/* Whisper-quiet Bottom Time Peek Scrubber (for 2D & 3D Vortex modes) */}
+      {/* Whisper-quiet Bottom Time Peek Scrubber (lifted above mobile bottom nav) */}
       {settings.vortexMode !== "blocks" && (
-        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 w-[min(86vw,340px)] vp-glass rounded-full px-4 py-2 flex items-center gap-3">
+        <div className="absolute bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-20 w-[min(88vw,340px)] vp-glass rounded-full px-4 py-2 flex items-center gap-3">
           <input
             type="range"
             min={0}

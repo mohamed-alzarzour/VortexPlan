@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, IBM_Plex_Sans_Arabic, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { LaunchSplash } from "@/components/pwa/LaunchSplash";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -22,14 +23,34 @@ const monoFont = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0E0E10" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F5F2" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL || "https://vortexplan.moha5o.me"
   ),
+  applicationName: "VortexPlan",
   title: "VortexPlan — Spatial 2D & 3D Vortex Time Management",
   description:
     "See your future flow inside a living 2D/3D spatial vortex, continuous 30-minute block ribbons, orbital calendar, and interactive Gemini Voice AI.",
   authors: [{ name: "Eng. Mohamed Alzarzour", url: "https://www.moha5o.me" }],
+  appleWebApp: {
+    capable: true,
+    title: "VortexPlan",
+    statusBarStyle: "black-translucent",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   openGraph: {
     title: "VortexPlan — Spatial 2D & 3D Time Management & Voice AI",
     description:
@@ -66,6 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${outfit.variable} ${arabicFont.variable} ${monoFont.variable} h-full antialiased`}
     >
       <body className="min-h-full overflow-x-hidden">
+        <LaunchSplash />
         {children}
         <Analytics />
         <SpeedInsights />

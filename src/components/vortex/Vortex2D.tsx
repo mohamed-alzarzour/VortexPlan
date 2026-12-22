@@ -378,7 +378,7 @@ export function Vortex2D({
           setIsDragging(false);
           setHoverTrackPoint(null);
         }}
-        className={`relative z-10 w-full h-full ${
+        className={`relative z-10 w-full h-full touch-none ${
           isDragging
             ? "cursor-grabbing"
             : hoverTrackPoint
@@ -772,7 +772,7 @@ export function Vortex2D({
             setPan({ x: 0, y: 0 });
           }}
           title={t.actions.resetView}
-          className="absolute bottom-20 end-5 z-20 inline-flex items-center gap-1.5 h-8 px-3 rounded-full vp-glass text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          className="absolute bottom-32 md:bottom-20 end-3 sm:end-5 z-20 inline-flex items-center gap-1.5 h-8 px-3 rounded-full vp-glass text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>{t.actions.resetView}</span>

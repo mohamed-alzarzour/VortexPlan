@@ -427,6 +427,9 @@ IMPORTANT: Omit "settingsUpdate" and "uiActions" (or leave them as {}) unless th
 function normalizeAudioMimeType(raw?: string): string {
   if (!raw) return "audio/webm";
   const base = raw.split(";")[0].trim().toLowerCase();
+  if (base === "audio/x-m4a" || base === "audio/m4a") {
+    return "audio/mp4";
+  }
   if (
     base === "audio/webm" ||
     base === "audio/mp4" ||

@@ -316,9 +316,9 @@ export function AiPlannerPanel() {
   const cancelledRef = useRef(false);
   const autoListenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sessionTurnsRef = useRef<SessionTurn[]>([]);
-  const startRecordingRef = useRef<((keepQuestion?: boolean) => Promise<void>) | null>(
-    null
-  );
+  const startRecordingRef = useRef<
+    ((keepQuestion?: boolean, isAutoStart?: boolean) => Promise<void>) | null
+  >(null);
 
   const clearAutoListenTimer = useCallback(() => {
     if (autoListenTimerRef.current) {
@@ -489,7 +489,7 @@ export function AiPlannerPanel() {
             if (cancelledRef.current) return;
             autoListenTimerRef.current = setTimeout(() => {
               if (!cancelledRef.current && startRecordingRef.current) {
-                void startRecordingRef.current(true);
+                void startRecordingRef.current(true, true);
               }
             }, 350);
           });
@@ -686,7 +686,7 @@ export function AiPlannerPanel() {
   );
 
   const startRecording = useCallback(
-    async (keepQuestion = false) => {
+    async (keepQuestion = false, isAutoStart = false) => {
       clearAutoListenTimer();
       setErrorMsg(null);
       if (!keepQuestion) {
@@ -704,7 +704,8 @@ export function AiPlannerPanel() {
       if (
         typeof navigator === "undefined" ||
         !navigator.mediaDevices ||
-        !navigator.mediaDevices.getUserMedia
+        !navigator.mediaDevices.getUserMedia ||
+        typeof MediaRecorder === "undefined"
       ) {
         setPhase("error");
         setErrorMsg(t.ai.micUnsupported);
@@ -720,28 +721,39 @@ export function AiPlannerPanel() {
         }
         streamRef.current = stream;
 
-        const AudioCtx =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext })
-            .webkitAudioContext;
-        const audioCtx = new AudioCtx();
-        audioCtxRef.current = audioCtx;
-        const source = audioCtx.createMediaStreamSource(stream);
-        const analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 128;
-        analyser.smoothingTimeConstant = 0.78;
-        source.connect(analyser);
-        analyserRef.current = analyser;
+        // Connect live Web Audio analyser (safely wrapped so mobile devices still record even if AudioContext is restricted)
+        try {
+          const AudioCtx =
+            window.AudioContext ||
+            (window as unknown as { webkitAudioContext: typeof AudioContext })
+              .webkitAudioContext;
+          if (AudioCtx) {
+            const audioCtx = new AudioCtx();
+            if (audioCtx.state === "suspended") {
+              await audioCtx.resume().catch(() => {});
+            }
+            audioCtxRef.current = audioCtx;
+            const source = audioCtx.createMediaStreamSource(stream);
+            const analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 128;
+            analyser.smoothingTimeConstant = 0.78;
+            source.connect(analyser);
+            analyserRef.current = analyser;
+          }
+        } catch {
+          analyserRef.current = null;
+        }
 
         const preferredTypes = [
           "audio/webm;codecs=opus",
           "audio/webm",
+          "audio/mp4;codecs=mp4a.40.2",
           "audio/mp4",
           "audio/ogg;codecs=opus",
         ];
         const chosenType = preferredTypes.find(
           (mt) =>
-            typeof MediaRecorder !== "undefined" &&
+            typeof MediaRecorder.isTypeSupported === "function" &&
             MediaRecorder.isTypeSupported(mt)
         );
 
@@ -756,7 +768,7 @@ export function AiPlannerPanel() {
 
         recorder.onstop = async () => {
           const wasCancelled = cancelledRef.current;
-          const mimeType = recorder.mimeType || chosenType || "audio/webm";
+          const mimeType = recorder.mimeType || chosenType || "audio/mp4";
           const recordedBlob = new Blob(chunksRef.current, { type: mimeType });
           chunksRef.current = [];
 
@@ -781,11 +793,16 @@ export function AiPlannerPanel() {
         };
 
         mediaRecorderRef.current = recorder;
-        recorder.start(200);
+        recorder.start(250);
         setPhase("listening");
       } catch {
-        setPhase("error");
-        setErrorMsg(t.ai.micDenied);
+        // On mobile Safari/Chrome, auto-starting mic outside a direct tap may be blocked — stay cleanly ready to tap!
+        if (isAutoStart) {
+          setPhase(keepQuestion ? "asking" : "idle");
+        } else {
+          setPhase("error");
+          setErrorMsg(t.ai.micDenied);
+        }
       }
     },
     [clearAutoListenTimer, sendToAi, t.ai.micDenied, t.ai.micUnsupported]
@@ -827,7 +844,7 @@ export function AiPlannerPanel() {
     if (aiPanelOpen && hasGeminiKey) {
       sessionTurnsRef.current = [];
       const timer = setTimeout(() => {
-        void startRecording(false);
+        void startRecording(false, true);
       }, 60);
       return () => clearTimeout(timer);
     }
@@ -998,7 +1015,7 @@ export function AiPlannerPanel() {
     >
       {/* Top Floating Quiet Bar */}
       <div
-        className="fixed top-5 inset-x-6 flex items-center justify-between max-w-4xl mx-auto"
+        className="fixed top-4 sm:top-5 inset-x-4 sm:inset-x-6 flex items-center justify-between max-w-4xl mx-auto vp-pt-safe"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2">
@@ -1077,7 +1094,7 @@ export function AiPlannerPanel() {
 
       {/* Center Stage: Living Voice Vortex Orb + Interactive Q&A / Result Surface */}
       <div
-        className="w-full max-w-xl flex flex-col items-center text-center gap-4 max-h-[82vh] overflow-y-auto px-2 py-4"
+        className="w-full max-w-xl flex flex-col items-center text-center gap-3 sm:gap-4 max-h-[84dvh] overflow-y-auto px-2 py-4"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Interactive Audio-Reactive Vortex Orb */}
@@ -1086,7 +1103,7 @@ export function AiPlannerPanel() {
           onClick={handleOrbClick}
           disabled={phase === "processing"}
           aria-label={phase === "listening" ? t.ai.micStop : t.ai.micStart}
-          className="relative flex items-center justify-center group cursor-pointer disabled:cursor-wait focus:outline-none"
+          className="relative flex items-center justify-center group cursor-pointer disabled:cursor-wait focus:outline-none scale-90 sm:scale-100"
         >
           <VoiceVortexOrbCanvas
             phase={phase}

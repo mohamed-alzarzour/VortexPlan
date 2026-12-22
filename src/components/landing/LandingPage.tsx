@@ -65,19 +65,19 @@ function InteractiveHeroShowcase({ lang }: { lang: Language }) {
 
       {/* Interactive Mode Switcher Header */}
       <div className="relative z-10 flex items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
-        <div className="flex items-center gap-1.5">
+        <div className="hidden sm:flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
         </div>
 
-        <div className="flex items-center gap-1 p-1 rounded-full bg-[var(--surface-subtle)] border border-[var(--border)]">
+        <div className="flex items-center gap-1 p-1 rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] mx-auto sm:mx-0 max-w-full overflow-x-auto">
           {(["vortex", "blocks", "voice"] as const).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap ${
                 tab === key
                   ? "vp-btn-primary font-semibold"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -342,14 +342,14 @@ export function LandingPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-base)] text-[var(--text-primary)] overflow-x-hidden">
       {/* Top Floating Editorial Navbar */}
-      <header className="sticky top-0 z-30 h-16 border-b border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl">
-        <div className="max-w-6xl h-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl vp-pt-safe">
+        <div className="max-w-6xl h-16 mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 group shrink-0">
             <EnsoLogo
-              size={28}
+              size={27}
               className="transition-transform duration-500 group-hover:rotate-12"
             />
-            <span className="text-[17px] font-semibold tracking-tight">
+            <span className="text-[15.5px] sm:text-[17px] font-semibold tracking-tight">
               {t.appName}
             </span>
           </Link>
@@ -369,8 +369,22 @@ export function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
-            {/* Compact Language Switcher for Landing Visitors */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Compact 1-tap Language Switcher on Mobile */}
+            <button
+              type="button"
+              onClick={() => {
+                const order: Language[] = ["en", "ar", "tr"];
+                const next = order[(order.indexOf(lang) + 1) % order.length];
+                updateSettings({ language: next });
+              }}
+              aria-label="Switch language"
+              className="sm:hidden h-8 px-2.5 rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] text-[11px] font-semibold text-[var(--text-primary)] cursor-pointer"
+            >
+              {lang === "ar" ? "عربي" : lang.toUpperCase()}
+            </button>
+
+            {/* Full Language Pill on Tablet/Desktop */}
             <div className="hidden sm:flex items-center p-0.5 rounded-full bg-[var(--surface-subtle)] border border-[var(--border)]">
               {LANG_OPTIONS.map((opt) => (
                 <button
@@ -449,18 +463,18 @@ export function LandingPage() {
                   </button>
                 </div>
               ) : (
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 sm:gap-1.5">
                   <Link
                     href="/auth"
-                    className="inline-flex items-center h-9 px-3.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors"
+                    className="hidden sm:inline-flex items-center h-9 px-3.5 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors"
                   >
                     {t.auth.signIn}
                   </Link>
                   <Link
                     href="/auth?mode=register"
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full vp-btn-primary text-xs font-semibold transition-all"
+                    className="inline-flex items-center gap-1 sm:gap-1.5 h-8 sm:h-9 px-3 sm:px-4 rounded-full vp-btn-primary text-[11.5px] sm:text-xs font-semibold transition-all whitespace-nowrap"
                   >
-                    <span>{t.landing.ctaPrimary}</span>
+                    <span>{t.auth.signIn}</span>
                     <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                   </Link>
                 </div>

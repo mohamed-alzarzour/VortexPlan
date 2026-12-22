@@ -12,6 +12,7 @@ import { PlanModal } from "./modals/PlanModal";
 import { SettingsModal } from "./modals/SettingsModal";
 import { NotesLinksDrawer } from "./panels/NotesLinksDrawer";
 import { AiPlannerPanel } from "./panels/AiPlannerPanel";
+import { EnsoLogo } from "./brand/EnsoLogo";
 
 export function VortexApp() {
   const { hydrated, activeView, settings, bootstrap } = useVortexStore();
@@ -30,9 +31,14 @@ export function VortexApp() {
 
   if (!hydrated) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-9 h-9 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin" />
+      <div className="min-h-[100dvh] flex items-center justify-center bg-[var(--bg-base)]">
+        <div className="flex flex-col items-center gap-4">
+          <div className="relative flex items-center justify-center">
+            <div className="absolute w-20 h-20 rounded-full border border-dashed border-[var(--accent)]/40 animate-[spin_10s_linear_infinite]" />
+            <div className="w-14 h-14 rounded-2xl vp-glass-strong flex items-center justify-center">
+              <EnsoLogo size={36} />
+            </div>
+          </div>
           <span className="text-xs font-mono tracking-widest uppercase text-[var(--text-muted)]">
             VortexPlan
           </span>

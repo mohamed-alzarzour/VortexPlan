@@ -1727,7 +1727,7 @@ export function Vortex3D({
   }, [plans, referenceMs, totalDays]);
 
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full touch-none">
       <Canvas
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
@@ -1804,7 +1804,7 @@ export function Vortex3D({
       </Canvas>
 
       {/* Camera View Preset (Helix <-> Overhead) & Reset */}
-      <div className="absolute bottom-20 end-5 z-20 flex items-center gap-1.5">
+      <div className="absolute bottom-32 md:bottom-20 end-3 sm:end-5 z-20 flex items-center gap-1.5">
         <button
           type="button"
           onClick={() =>

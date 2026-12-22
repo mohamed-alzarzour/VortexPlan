@@ -68,7 +68,7 @@ export function NotesLinksDrawer() {
   return (
     <aside
       aria-label={t.notesLinks.panelTitle}
-      className="fixed inset-x-0 bottom-0 top-16 z-30 md:sticky md:top-16 md:inset-auto md:z-20 w-full md:w-[340px] lg:w-[380px] md:h-[calc(100vh-4rem)] shrink-0 border-s border-[var(--border)] bg-[var(--surface-strong)] md:bg-[var(--surface)] backdrop-blur-xl flex flex-col overflow-hidden"
+      className="fixed inset-x-0 bottom-0 top-16 z-40 md:sticky md:top-16 md:inset-auto md:z-20 w-full md:w-[340px] lg:w-[380px] md:h-[calc(100vh-4rem)] shrink-0 border-s border-[var(--border)] bg-[var(--surface-strong)] md:bg-[var(--surface)] backdrop-blur-xl flex flex-col overflow-hidden vp-pb-safe"
     >
       {/* Top Panel Header */}
       <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)] shrink-0">
