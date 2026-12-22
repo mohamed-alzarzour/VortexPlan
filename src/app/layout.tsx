@@ -29,18 +29,28 @@ export const metadata: Metadata = {
     "See your future flow inside a living 2D/3D spatial vortex, continuous 30-minute block ribbons, orbital calendar, and interactive Gemini Voice AI.",
   authors: [{ name: "Eng. Mohamed Alzarzour", url: "https://www.moha5o.me" }],
   openGraph: {
-    title: "VortexPlan — Spatial Time Management & Voice AI",
+    title: "VortexPlan — Spatial 2D & 3D Time Management & Voice AI",
     description:
-      "Map upcoming days onto a living 2D cyclone, volumetric 3D helix, or 30-minute block ribbon with smart conflict detection and Voice AI.",
+      "Map upcoming days onto a living 2D cyclone, volumetric 3D helix, or 30-minute block ribbon with smart conflict detection and interactive Gemini Voice AI.",
     url: "https://vortexplan.moha5o.me",
     siteName: "VortexPlan",
     type: "website",
+    images: [
+      {
+        url: "/og-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "VortexPlan — Spatial 2D & 3D Time Management & Voice AI",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VortexPlan — Spatial Time Management & Voice AI",
+    title: "VortexPlan — Spatial 2D & 3D Time Management & Voice AI",
     description:
-      "Living 2D/3D spatial vortex timeline, continuous blocks, smart multitasking lanes, and interactive Voice AI.",
+      "Living 2D/3D spatial vortex timeline, continuous 30-minute blocks, smart multitasking lanes, and interactive Voice AI.",
+    images: ["/og-preview.png"],
   },
 };
 
