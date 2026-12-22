@@ -27,6 +27,7 @@ import { EnsoLogo } from "@/components/brand/EnsoLogo";
 export function HeaderNav() {
   const router = useRouter();
   const {
+    hydrated,
     activeView,
     setActiveView,
     settings,
@@ -219,8 +220,13 @@ export function HeaderNav() {
               <span className="hidden lg:inline">{t.actions.newPlan}</span>
             </button>
 
-            {/* Account Avatar Menu OR Guest Sign-In */}
-            {authUser ? (
+            {/* Account Avatar Menu OR Guest Sign-In (quiet circle placeholder while syncing) */}
+            {!hydrated ? (
+              <div
+                aria-hidden="true"
+                className="h-9 w-9 rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] animate-pulse"
+              />
+            ) : authUser ? (
               <div className="relative" ref={menuRef}>
                 <button
                   type="button"
@@ -309,6 +315,12 @@ export function HeaderNav() {
             )}
           </div>
         </div>
+        {!hydrated && (
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 inset-x-0 h-[2px] bg-[var(--accent)]/60 animate-pulse"
+          />
+        )}
       </header>
 
       {/* Native 5-Slot Mobile Bottom Dock (Rendered OUTSIDE <header> so backdrop-blur never traps fixed positioning!) */}

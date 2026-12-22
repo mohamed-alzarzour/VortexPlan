@@ -18,6 +18,39 @@ import { createSampleData } from "@/lib/seedData";
 
 const LOCAL_STORAGE_KEY = "vortexplan_state_v1";
 const GUEST_GEMINI_KEY_STORAGE = "vortexplan_guest_gemini_key_v1";
+const UI_PREFS_STORAGE_KEY = "vortexplan_ui_prefs_v1";
+
+type CachedUiPrefs = Pick<
+  VortexSettings,
+  "language" | "theme" | "palette" | "vortexMode" | "vortexDays"
+>;
+
+function readCachedUiPrefs(): Partial<CachedUiPrefs> | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(UI_PREFS_STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as Partial<CachedUiPrefs>;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedUiPrefs(settings: VortexSettings) {
+  if (typeof window === "undefined") return;
+  try {
+    const prefs: CachedUiPrefs = {
+      language: settings.language,
+      theme: settings.theme,
+      palette: settings.palette,
+      vortexMode: settings.vortexMode,
+      vortexDays: settings.vortexDays,
+    };
+    window.localStorage.setItem(UI_PREFS_STORAGE_KEY, JSON.stringify(prefs));
+  } catch {
+    // ignore
+  }
+}
 
 interface PersistedLocalPayload {
   plans: Plan[];
@@ -189,6 +222,19 @@ export const useVortexStore = create<VortexStoreState>((set, get) => {
       if (get().hydrated) return;
 
       const guestKey = readGuestGeminiKey();
+      const cachedPrefs = readCachedUiPrefs();
+      if (cachedPrefs) {
+        set((state) => ({
+          settings: {
+            ...state.settings,
+            language: cachedPrefs.language ?? state.settings.language,
+            theme: cachedPrefs.theme ?? state.settings.theme,
+            palette: cachedPrefs.palette ?? state.settings.palette,
+            vortexMode: cachedPrefs.vortexMode ?? state.settings.vortexMode,
+            vortexDays: cachedPrefs.vortexDays ?? state.settings.vortexDays,
+          },
+        }));
+      }
 
       try {
         const res = await fetch("/api/bootstrap", { cache: "no-store" });
@@ -212,6 +258,7 @@ export const useVortexStore = create<VortexStoreState>((set, get) => {
                 ? data.aiMemory.recentHistory
                 : [],
             };
+            writeCachedUiPrefs(mergedSettings);
             set({
               authUser: data.user as AuthUser,
               guestGeminiKey: guestKey,
@@ -250,6 +297,7 @@ export const useVortexStore = create<VortexStoreState>((set, get) => {
             ? local.aiMemory.recentHistory
             : [],
         };
+        writeCachedUiPrefs(mergedSettings);
         set({
           authUser: null,
           guestGeminiKey: guestKey,
@@ -263,6 +311,7 @@ export const useVortexStore = create<VortexStoreState>((set, get) => {
         });
       } else {
         const sample = createSampleData();
+        writeCachedUiPrefs(DEFAULT_SETTINGS);
         set({
           authUser: null,
           guestGeminiKey: guestKey,
@@ -586,6 +635,7 @@ export const useVortexStore = create<VortexStoreState>((set, get) => {
       set((state) => ({
         settings: { ...state.settings, ...patch },
       }));
+      writeCachedUiPrefs(get().settings);
       persistIfGuest();
 
       if (get().authUser) {
